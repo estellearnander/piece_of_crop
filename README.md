@@ -19,10 +19,7 @@ Course: AI, Machine Learning & Analytics, IE University, fall 2026 (Prof. P. Del
 3. [Prototype](#3-prototype)
 4. [How to reproduce the results](#4-how-to-reproduce-the-results)
 5. [Project structure](#5-project-structure)
-6. [Results](#6-results)
-7. [Limitations](#7-limitations)
-8. [AI-use declaration](#8-ai-use-declaration)
-9. [References](#9-references)
+6. [References](#9-references)
 
 ## 1. Data
 
@@ -157,39 +154,7 @@ piece_of_crop/
 └── models/                  trained weights (local only)
 ```
 
-## 6. Results
+## 6. References
 
-Test set of 3,854 patches in 134 spatial blocks, mean of three seeds. A critical error is a confusion with cost 8 or more in the insurer cost matrix.
+Each notebook ends with the references it uses.
 
-| Model | Accuracy RGB | Accuracy 13 bands | Critical-error rate RGB | Critical-error rate 13 bands |
-|---|---|---|---|---|
-| Random forest | 0.699 | 0.857 | 16.4% | 9.7% |
-| Small CNN | 0.918 | 0.954 | 5.0% | 3.5% |
-| ResNet18 (pretrained) | 0.972 | 0.972 | 2.4% | 2.5% |
-
-- **SQ1.** The 13 bands raise accuracy for the random forest (+15.8 points, 95% block-bootstrap interval +12.1 to +19.9) and the CNN (+3.6 points, +2.0 to +5.9). For the pretrained ResNet there is no difference (interval -0.7 to +0.6).
-- **SQ2.** The costly mistakes are concentrated in a few pairs: PermanentCrop and HerbaceousVegetation confused with each other, PermanentCrop called AnnualCrop and HerbaceousVegetation called Forest.
-- **SQ3.** The 13 bands reduce critical errors for the random forest and the CNN, but not for the ResNet, where fewer grassland-to-permanent-crop mistakes are offset by more grassland-to-forest mistakes. The conclusions hold under all five cost assumptions tested.
-- **SQ4.** The 13-band advantage holds under light haze for the random forest and the CNN. The pretrained ResNet is the most robust model (85 to 88% accuracy at 20% haze). Under heavy haze the ResNets and the RGB models fall back on SeaLake, a cheap answer in the cost matrix that hides critical errors.
-- Sending the 10% least confident patches to a human reviewer catches 71 to 73% of the ResNet's critical errors on clear images, but only 39 to 51% at 20% haze, so hazy images need to be screened before the model is used.
-- **For an insurer**, the pretrained ResNet is the best model, and with it RGB is as good as 13 bands. The extra bands pay off for models that do not start from ImageNet features.
-
-## 7. Limitations
-
-- EuroSAT covers 10 broad land-cover classes in Europe only. It is not crop-level or parcel-level data and not an insurance claims dataset.
-- The cost matrix is an assumed scenario in severity points, not real claim costs. We tested five cost assumptions, but they still need to be checked with an insurer.
-- The spatial split keeps neighbouring patches apart, but the results do not prove that the models work in other regions or seasons.
-- The haze is simulated, not real atmospheric haze or clouds.
-- The model confidence is a softmax or forest probability and is not calibrated.
-- The models are research prototypes and are not validated for real insurance decisions.
-
-## 8. AI-use declaration
-
-*[Placeholder: to be completed by the team, consistent with section 10 of the report.]*
-
-## 9. References
-
-The full reference list is in the report, and each notebook ends with the references it uses. Main external sources:
-
-- Helber, P., Bischke, B., Dengel, A. & Borth, D. (2019). EuroSAT: A novel dataset and deep learning benchmark for land use and land cover classification. *IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing*, 12(7), 2217–2226. https://doi.org/10.1109/JSTARS.2019.2918242
-- He, K., Zhang, X., Ren, S. & Sun, J. (2016). Deep residual learning for image recognition. *CVPR*, 770–778. Pretrained weights: torchvision `ResNet18_Weights.IMAGENET1K_V1` (ImageNet, Deng et al., 2009).
