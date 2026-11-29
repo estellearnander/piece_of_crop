@@ -120,43 +120,51 @@ All notebooks in the repository are saved with their outputs, so the results can
 
 ```
 piece_of_crop/
+│
 ├── README.md
-├── environment.yml                      conda environment
-├── pyproject.toml                       package definition (pip install -e .)
-├── data/                                EuroSAT_MS and the patch cache (local only, see section 2)
-├── notebooks/                           run in this order (section 4)
-│   ├── 01_data_exploration.ipynb        file checks, class balance, band values, patch locations
-│   ├── 02_split_and_preprocessing.ipynb spatial split and training-only band statistics
-│   ├── 03_baseline_rf.ipynb             random forest baseline
-│   ├── 04_cnn.ipynb                     small CNN trained from scratch
-│   ├── 05_transfer_resnet.ipynb         fine-tuned ImageNet ResNet18
-│   ├── 06_evaluation.ipynb              model comparison, costly confusions, bootstrap, human review
-│   └── 07_haze.ipynb                    robustness to simulated haze
-├── src/piece_of_crop/                   the package, imported by the notebooks and the prototype
-│   ├── __init__.py                      makes the functions importable (from piece_of_crop import ...)
-│   ├── data.py                          file checks, spatial split, normalisation, cache, Dataset and DataLoaders
-│   ├── features.py                      random forest features
-│   ├── cnn.py                           the small CNN
-│   ├── resnet.py                        ResNet18 adapted to 3 or 13 bands
-│   ├── train.py                         training loop, evaluation and prediction files
-│   ├── evaluate.py                      cost matrix, loading predictions, block bootstrap, human review
-│   └── haze.py                          simulated haze and predictions on hazy patches
-├── prototype/                           Streamlit app (section 3)
-│   ├── app.py                           the app with its 4 tabs
-│   ├── core.py                          live predictions, simulated haze and the SeaLake check for one patch
-│   ├── analytics.py                     metrics and confusions from the saved test predictions
-│   ├── preflight.py                     checks that the files the app needs are in place
-│   ├── requirements.txt                 extra packages for the app (streamlit, plotly)
-│   └── tests/                           pytest tests for the prototype
-├── results/
-│   ├── predictions/                     test predictions, one CSV per model, input and seed (<model>_<input>_seed<n>.csv)
-│   ├── figures/                         saved figures
-│   └── *.csv                            split, band statistics and result tables
-├── tests/                               pytest tests for the package
-│   ├── test_data.py                     file checks, split, normalisation and data loaders
-│   ├── test_train.py                    models, training loop and prediction files
-│   └── test_evaluate_haze.py            cost matrix, haze, bootstrap and human review
-└── models/                              trained weights (local only)
+│
+├── environment.yml
+│
+├── pyproject.toml
+│
+├── data/
+│   ├── EuroSAT_MS        • local only
+│        
+├── notebooks/            
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_split_and_preprocessing.ipynb
+│   ├── 03_baseline_rf.ipynb
+│   ├── 04_cnn.ipynb
+│   ├── 05_transfer_resnet.ipynb
+│   ├── 06_evaluation.ipynb
+│   └── 07_haze.ipynb
+│
+├── src/piece_of_crop/    • the package used by the notebooks and the prototype
+│   ├── __init__.py
+│   ├── data.py
+│   ├── features.py
+│   ├── cnn.py
+│   ├── resnet.py
+│   ├── train.py
+│   ├── evaluate.py
+│   └── haze.py
+│
+├── prototype/            • Streamlit app
+│   ├── app.py
+│   ├── core.py
+│   ├── analytics.py
+│   ├── preflight.py
+│   └── tests/
+│       ├── conftest.py
+│       ├── tests_analytics.py
+│       ├── test_core.py
+│
+│
+├── results/              • predictions, figures and result tables
+│
+├── tests/                • tests for the package
+│
+└── models/               • trained weights (local only)
 ```
 
 ## 6. References
