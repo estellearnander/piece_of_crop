@@ -4,13 +4,12 @@
 
 We compare a random forest, a small CNN and a pretrained ResNet18, each trained on RGB and on all 13 bands of the same EuroSAT patches, and weigh their mistakes with an insurer cost matrix. The sub-questions are:
 
-- **SQ1.** Does the 13-band advantage hold for all three models?
-- **SQ2.** Which costly confusions do the models make?
-- **SQ3.** Do the 13 bands reduce those costly confusions?
-- **SQ4.** Does the 13-band advantage hold in hazy images?
+- **Q1.** Does the 13-band advantage hold for all three models?
+- **Q2.** Which costly confusions do the models make?
+- **Q3.** Do the 13 bands reduce those costly confusions?
+- **Q4.** Does the 13-band advantage hold in hazy images?
 
 **Team:** Estelle Arnander, Manvi Gupta, Rishi Gupta, Loraine Nieto, Faris Selimovic, Aoi Ueno.
-Course: AI, Machine Learning & Analytics, IE University, fall 2026 (Prof. P. Delgado-Santos).
 
 ## Contents
 
@@ -22,7 +21,6 @@ Course: AI, Machine Learning & Analytics, IE University, fall 2026 (Prof. P. Del
 6. [References](#6-references)
 
 ## 1. Data
-
 We use the multispectral version of EuroSAT (Helber et al., 2019): 27,000 Sentinel-2 patches of 64 x 64 pixels with 13 bands, in 10 land-cover classes (AnnualCrop, Forest, HerbaceousVegetation, Highway, Industrial, Pasture, PermanentCrop, Residential, River, SeaLake).
 
 - **Source:** https://github.com/phelber/EuroSAT (downloads on Zenodo, https://zenodo.org/records/7711810).
@@ -89,7 +87,7 @@ python -m streamlit run prototype/app.py
 3. **Insurance Impact.** The cost matrix and the costliest confusions of each model.
 4. **Haze Robustness.** The notebook 07 results: accuracy and critical-error rate against haze strength, RGB against 13 bands.
 
-**What needs what.** Live predictions need the model weights in `models/` and the EuroSAT GeoTIFFs in `data/`. The weights are not in Git; notebooks 03 to 05 create them (section 4). Without the weights, the Model Comparison, Insurance Impact and Haze Robustness tabs still work from the saved results, and the Satellite Classification tab shows the saved test prediction for a chosen patch, labelled as not live. Haze needs live predictions, because the saved predictions are of clear images.
+Live predictions need the model weights in `models/` and the EuroSAT GeoTIFFs in `data/`. The weights are not in Git; notebooks 03 to 05 create them (section 4). Without the weights, the Model Comparison, Insurance Impact and Haze Robustness tabs still work from the saved results, and the Satellite Classification tab shows the saved test prediction for a chosen patch, labelled as not live. Haze needs live predictions, because the saved predictions are of clear images.
 
 The app runs locally and uploads nothing. It is an academic demonstration, not a validated insurance underwriting system.
 
@@ -99,17 +97,14 @@ The app runs locally and uploads nothing. It is an academic demonstration, not a
 2. Open the project in Jupyter or PyCharm and select the `piece-of-crop` environment as the notebook kernel.
 3. Run the notebooks in order, each with a restarted kernel (Restart and Run All):
 
-| Notebook | What it does |
-|---|---|
-| 01_data_exploration | Checks the files, class balance, band values and patch locations |
-| 02_split_and_preprocessing | Spatial train/validation/test split (0.5° blocks with a buffer) and training-only band statistics |
-| 03_baseline_rf | Random forest on band means, standard deviations and NDVI, RGB and 13 bands |
-| 04_cnn | Small CNN trained from scratch, RGB and 13 bands |
-| 05_transfer_resnet | ImageNet-pretrained ResNet18, fully fine-tuned, RGB and 13 bands |
-| 06_evaluation | Comparison of all models, costly confusions, cost matrix, block-bootstrap intervals and human review |
-| 07_haze | Robustness to simulated haze, and which classes hazy patches are sent to |
 
-Every model is trained with three seeds (0, 1 and 2) and results are reported as the mean.
+- 01_data_exploration: Checks the files, class balance, band values and patch locations
+- 02_split_and_preprocessing: Spatial train/validation/test split (0.5° blocks with a buffer) and training-only band statistics |
+- 03_baseline_rf: Random forest on band means, standard deviations and NDVI, RGB and 13 bands |
+- 04_cnn: Small CNN trained from scratch, RGB and 13 bands 
+- 05_transfer_resnet: ImageNet-pretrained ResNet18, fully fine-tuned, RGB and 13 bands 
+- 06_evaluation: Comparison of all models, costly confusions, cost matrix, block-bootstrap intervals and human review
+- 07_haze: Robustness to simulated haze, and which classes hazy patches are sent to
 
 **Files created along the way:**
 
@@ -165,6 +160,5 @@ piece_of_crop/
 ```
 
 ## 6. References
-
-Each notebook ends with the references it uses.
+Each notebook ends with the references it uses, and in the report as well.
 
