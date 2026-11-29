@@ -159,7 +159,9 @@ piece_of_crop/
 │       ├── test_analytics.py
 │       └── test_core.py
 │
-├── results/              • predictions, figures and result tables
+├── results/              
+│   ├── figures/          • saved figures in .png
+│   └── predictions/      • test predictions, one .csv file per input and seed
 │
 ├── tests/                • tests for the package
 │   ├── test_data.py
