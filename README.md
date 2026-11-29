@@ -162,6 +162,9 @@ piece_of_crop/
 ├── results/              • predictions, figures and result tables
 │
 ├── tests/                • tests for the package
+│   ├── test_data.py
+│   ├── test_train.py
+│   └── test_evaluate_haze.py
 │
 └── models/               • trained weights (local only)
 ```
