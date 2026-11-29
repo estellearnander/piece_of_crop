@@ -98,13 +98,13 @@ The app runs locally and uploads nothing. It is an academic demonstration, not a
 3. Run the notebooks in order, each with a restarted kernel (Restart and Run All):
 
 
-01_data_exploration: Checks the files, class balance, band values and patch locations
-02_split_and_preprocessing: Spatial train/validation/test split (0.5° blocks with a buffer) and training-only band statistics |
-03_baseline_rf: Random forest on band means, standard deviations and NDVI, RGB and 13 bands |
-04_cnn: Small CNN trained from scratch, RGB and 13 bands 
-05_transfer_resnet: ImageNet-pretrained ResNet18, fully fine-tuned, RGB and 13 bands 
-06_evaluation: Comparison of all models, costly confusions, cost matrix, block-bootstrap intervals and human review
-07_haze: Robustness to simulated haze, and which classes hazy patches are sent to
+- 01_data_exploration: Checks the files, class balance, band values and patch locations
+- 02_split_and_preprocessing: Spatial train/validation/test split (0.5° blocks with a buffer) and training-only band statistics |
+- 03_baseline_rf: Random forest on band means, standard deviations and NDVI, RGB and 13 bands |
+- 04_cnn: Small CNN trained from scratch, RGB and 13 bands 
+- 05_transfer_resnet: ImageNet-pretrained ResNet18, fully fine-tuned, RGB and 13 bands 
+- 06_evaluation: Comparison of all models, costly confusions, cost matrix, block-bootstrap intervals and human review
+- 07_haze: Robustness to simulated haze, and which classes hazy patches are sent to
 
 **Files created along the way:**
 
