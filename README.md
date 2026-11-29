@@ -119,11 +119,17 @@ All notebooks in the repository are saved with their outputs, so the results can
 
 ```
 piece_of_crop/
+│
 ├── README.md
+│
 ├── environment.yml
+│
 ├── pyproject.toml
-├── data/                 EuroSAT_MS (local only)
-├── notebooks/            01 to 07, run in order
+│
+├── data/
+│   └── EuroSAT_MS        • local only
+│
+├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_split_and_preprocessing.ipynb
 │   ├── 03_baseline_rf.ipynb
@@ -131,7 +137,8 @@ piece_of_crop/
 │   ├── 05_transfer_resnet.ipynb
 │   ├── 06_evaluation.ipynb
 │   └── 07_haze.ipynb
-├── src/piece_of_crop/    the package used by the notebooks and the prototype
+│
+├── src/piece_of_crop/    • the package used by the notebooks and the prototype
 │   ├── __init__.py
 │   ├── data.py
 │   ├── features.py
@@ -140,15 +147,22 @@ piece_of_crop/
 │   ├── train.py
 │   ├── evaluate.py
 │   └── haze.py
-├── prototype/            Streamlit app
+│
+├── prototype/            • Streamlit app
 │   ├── app.py
 │   ├── core.py
 │   ├── analytics.py
 │   ├── preflight.py
 │   └── tests/
-├── results/              predictions, figures and result tables
-├── tests/                tests for the package
-└── models/               trained weights (local only)
+│       ├── conftest.py
+│       ├── test_analytics.py
+│       └── test_core.py
+│
+├── results/              • predictions, figures and result tables
+│
+├── tests/                • tests for the package
+│
+└── models/               • trained weights (local only)
 ```
 
 ## 6. References
