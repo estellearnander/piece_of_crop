@@ -4,10 +4,10 @@
 
 We compare a random forest, a small CNN and a pretrained ResNet18, each trained on RGB and on all 13 bands of the same EuroSAT patches, and weigh their mistakes with an insurer cost matrix. The sub-questions are:
 
-- **Q1.** Does the 13-band advantage hold for all three models?
-- **Q2.** Which costly confusions do the models make?
-- **Q3.** Do the 13 bands reduce those costly confusions?
-- **Q4.** Does the 13-band advantage hold in hazy images?
+- **SQ1.** Does the 13-band advantage hold for all three models?
+- **SQ2.** Which costly confusions do the models make?
+- **SQ3.** Do the 13 bands reduce those costly confusions?
+- **SQ4.** Does the 13-band advantage hold in hazy images?
 
 **Team:** Estelle Arnander, Manvi Gupta, Rishi Gupta, Loraine Nieto, Faris Selimovic, Aoi Ueno.
 
