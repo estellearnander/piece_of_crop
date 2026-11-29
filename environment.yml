@@ -14,3 +14,5 @@ dependencies:
   - jupyter
   - ipykernel
   - pytest
+  - streamlit>=1.38,<2
+  - plotly>=5.20,<7

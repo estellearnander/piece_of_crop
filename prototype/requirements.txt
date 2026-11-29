@@ -1,3 +1,0 @@
-# First install the project's environment.yml and pip install -e .
-streamlit>=1.38,<2
-plotly>=5.20,<7
