@@ -4,10 +4,10 @@
 
 We compare a random forest, a small CNN and a pretrained ResNet18, each trained on RGB and on all 13 bands of the same EuroSAT patches, and weigh their mistakes with an insurer cost matrix. The sub-questions are:
 
-- **Q1.** Does the 13-band advantage hold for all three models?
-- **Q2.** Which costly confusions do the models make?
-- **Q3.** Do the 13 bands reduce those costly confusions?
-- **Q4.** Does the 13-band advantage hold in hazy images?
+- **SQ1.** Does the 13-band advantage hold for all three models?
+- **SQ2.** Which costly confusions do the models make?
+- **SQ3.** Do the 13 bands reduce those costly confusions?
+- **SQ4.** Does the 13-band advantage hold in hazy images?
 
 **Team:** Estelle Arnander, Manvi Gupta, Rishi Gupta, Loraine Nieto, Faris Selimovic, Aoi Ueno.
 
@@ -96,14 +96,15 @@ The app runs locally and uploads nothing. It is an academic demonstration, not a
 2. Open the project in Jupyter or PyCharm and select the `piece-of-crop` environment as the notebook kernel.
 3. Run the notebooks in order, each with a restarted kernel (Restart and Run All):
 
-
 - 01_data_exploration: Checks the files, class balance, band values and patch locations
-- 02_split_and_preprocessing: Spatial train/validation/test split (0.5° blocks with a buffer) and training-only band statistics |
-- 03_baseline_rf: Random forest on band means, standard deviations and NDVI, RGB and 13 bands |
-- 04_cnn: Small CNN trained from scratch, RGB and 13 bands 
-- 05_transfer_resnet: ImageNet-pretrained ResNet18, fully fine-tuned, RGB and 13 bands 
+- 02_split_and_preprocessing: Spatial train/validation/test split (0.5° blocks with a buffer) and training-only band statistics
+- 03_baseline_rf: Random forest on band means, standard deviations and NDVI, RGB and 13 bands
+- 04_cnn: Small CNN trained from scratch, RGB and 13 bands
+- 05_transfer_resnet: ImageNet-pretrained ResNet18, fully fine-tuned, RGB and 13 bands
 - 06_evaluation: Comparison of all models, costly confusions, cost matrix, block-bootstrap intervals and human review
 - 07_haze: Robustness to simulated haze, and which classes hazy patches are sent to
+
+Every model is trained with 3 seeds (0, 1 and 2) and results are reported as the mean.
 
 **Files created along the way:**
 
@@ -166,5 +167,5 @@ piece_of_crop/
 ```
 
 ## 6. References
-Each notebook ends with the references it uses, and in the report as well.
+Each notebook ends with the references it uses, and the full list is in the report.
 
